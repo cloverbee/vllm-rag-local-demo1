@@ -32,6 +32,18 @@ pip install -r requirements.txt
 
 1. Start Qdrant (e.g. Docker or local install) on port **6333**.
 2. Start vLLM with an OpenAI-compatible API on port **8000**, using a model id that matches the script (see below).
+    ```bash
+    python3 -m venv myenv
+
+    source myenv/bin/activate
+
+    pip install vllm
+
+    vllm serve Qwen/Qwen2-0.5B-Instruct --port 8000
+
+    python3 stream_chat.py
+    ```
+
 3. Create a venv, activate it, install dependencies.
 4. Place or edit `knowledge.txt` next to `rag_handwritten.py`.
 
